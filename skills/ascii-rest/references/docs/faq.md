@@ -140,6 +140,20 @@ Check these in order:
 
 If the art shows but doesn't move, see [does it respect reduced motion?](#does-it-respect-reduced-motion) and [does it slow my page down?](#does-it-slow-my-page-down).
 
+## A piece on the site isn't in my package. Why?
+
+The site plays every piece on `main`, and new ones reach npm with the next release, so a piece can be on ascii.rest before it is in the version you installed. Update to the latest with `npm install ascii.rest@latest`. Until it is released, copy the piece into your project from the site's registry, which always has every piece: `npx ascii.rest add edge-orbit` (see [copy pieces](https://ascii.rest/docs/copy/)). The `<ascii-art>` tag loaded from `https://ascii.rest/ascii.js` plays it by name too. `<Ascii piece="edge-orbit" />` by name does not: it loads the piece from the package you installed.
+
+A piece file copied by hand is a module, not a function. Import all of it, so `<Ascii>` gets its `meta` with its `default`:
+
+```tsx
+import * as edgeOrbit from "./pieces/edge-orbit";
+
+<Ascii piece={edgeOrbit} />
+```
+
+`import edgeOrbit from "./pieces/edge-orbit"` gives only the default function, and TypeScript says `Type '() => Frame' is not assignable to type 'Piece<Options> | PieceName'`. Calling it, `edgeOrbit()`, gives one frame, and the same error with `Frame`.
+
 ## How do I make it bigger or smaller?
 
 That depends on how the art draws:
