@@ -18,6 +18,7 @@ export const load = {
   "aurora-fjord": () => import("./pieces/aurora-fjord.ts"),
   "autumn": () => import("./pieces/autumn.ts"),
   "bar-chart": () => import("./pieces/bar-chart.ts"),
+  "basketball": () => import("./pieces/basketball.ts"),
   "big-text": () => import("./pieces/big-text.ts"),
   "black-hole": () => import("./pieces/black-hole.ts"),
   "black-prism": () => import("./pieces/black-prism.ts"),
@@ -27,6 +28,7 @@ export const load = {
   "box-frames": () => import("./pieces/box-frames.ts"),
   "butterfly": () => import("./pieces/butterfly.ts"),
   "c": () => import("./pieces/c.ts"),
+  "cachyos": () => import("./pieces/cachyos.ts"),
   "calendar": () => import("./pieces/calendar.ts"),
   "campfire": () => import("./pieces/campfire.ts"),
   "candle": () => import("./pieces/candle.ts"),
@@ -148,10 +150,12 @@ export const load = {
   "mobius-strip": () => import("./pieces/mobius-strip.ts"),
   "moon-phases": () => import("./pieces/moon-phases.ts"),
   "morse": () => import("./pieces/morse.ts"),
+  "mx-linux": () => import("./pieces/mx-linux.ts"),
   "newtons-cradle": () => import("./pieces/newtons-cradle.ts"),
   "night-coast": () => import("./pieces/night-coast.ts"),
   "night-highway": () => import("./pieces/night-highway.ts"),
   "nixos": () => import("./pieces/nixos.ts"),
+  "nobara-linux": () => import("./pieces/nobara-linux.ts"),
   "not-found": () => import("./pieces/not-found.ts"),
   "ocaml": () => import("./pieces/ocaml.ts"),
   "ocean-sunset": () => import("./pieces/ocean-sunset.ts"),
@@ -254,7 +258,7 @@ export type PieceName = keyof typeof load;
 export const names = Object.keys(load) as PieceName[];
 
 /** The coloured pieces, which draw on a <canvas> rather than a <pre>. */
-export const canvas: ReadonlySet<PieceName> = new Set<PieceName>(["a0","agentmail","almalinux","alpine-dawn","alpine-linux","amer-fort","apple","arch-linux","aurora-fjord","autumn","black-prism","c","centos","clojure","cloud-sea","cloudflare","coderabbit","collabute","command-city","command-code","cpp","csharp","css","dart","databuddy","debian","deep-reef","deepin","desert-night","earthrise","edge-orbit","elementary-os","elixir","elm","endeavouros","erlang","fedora","gangaur-ghat","gentoo","go","green-storm","greptile","gta-vi","haskell","helium","helixdb","helmcode","html","jal-mahal","java","javascript","julia","jungle-falls","kali-linux","keiki","kite-festival","kotlin","kyoto-dusk","lake-pichola","lantern-lake","lava-wall","linux-mint","lua","manjaro","marine-drive","mintlify","misty-forest","night-coast","night-highway","nixos","ocaml","ocean-sunset","omarchy","openapi","opensuse","orchid","perl","php","planet-scale","planetscale","playstation","polar","pop-os","prism-city","python","r","red-hat","rocky-linux","ruby","rust","salt-flat","saturn-rise","scala","snow-train","storm-plains","supabase","supermemory","svelte","swift","taj-dawn","tokyo-rain","tux","typescript","ubuntu","varanasi-ghats","vercel","void-linux","volcano-night","zig","zorin-os"]);
+export const canvas: ReadonlySet<PieceName> = new Set<PieceName>(["a0","agentmail","almalinux","alpine-dawn","alpine-linux","amer-fort","apple","arch-linux","aurora-fjord","autumn","black-prism","c","cachyos","centos","clojure","cloud-sea","cloudflare","coderabbit","collabute","command-city","command-code","cpp","csharp","css","dart","databuddy","debian","deep-reef","deepin","desert-night","earthrise","edge-orbit","elementary-os","elixir","elm","endeavouros","erlang","fedora","gangaur-ghat","gentoo","go","green-storm","greptile","gta-vi","haskell","helium","helixdb","helmcode","html","jal-mahal","java","javascript","julia","jungle-falls","kali-linux","keiki","kite-festival","kotlin","kyoto-dusk","lake-pichola","lantern-lake","lava-wall","linux-mint","lua","manjaro","marine-drive","mintlify","misty-forest","mx-linux","night-coast","night-highway","nixos","nobara-linux","ocaml","ocean-sunset","omarchy","openapi","opensuse","orchid","perl","php","planet-scale","planetscale","playstation","polar","pop-os","prism-city","python","r","red-hat","rocky-linux","ruby","rust","salt-flat","saturn-rise","scala","snow-train","storm-plains","supabase","supermemory","svelte","swift","taj-dawn","tokyo-rain","tux","typescript","ubuntu","varanasi-ghats","vercel","void-linux","volcano-night","zig","zorin-os"]);
 
 /** Whether a name is a piece in the library. */
 export const isPiece = (name: string): name is PieceName => Object.hasOwn(load, name);
