@@ -246,5 +246,6 @@ export * as waveText from "./wave-text.ts";
 export * as whale from "./whale.ts";
 export * as wind from "./wind.ts";
 export * as windmill from "./windmill.ts";
+export * as winterNight from "./winter-night.ts";
 export * as zig from "./zig.ts";
 export * as zorinOs from "./zorin-os.ts";

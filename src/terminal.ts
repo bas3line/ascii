@@ -335,7 +335,11 @@ export async function play(
     let end: ReturnType<typeof setTimeout> | undefined;
     let over = false;
 
-    const restore = () => out.write(LEAVE);
+    const restore = () => {
+      try {
+        out.write(LEAVE);
+      } catch {}
+    };
     const stop = (error?: { error: unknown }) => {
       if (over) return;
       over = true;
@@ -351,7 +355,11 @@ export async function play(
         stdin.setRawMode(wasRaw);
         if (!flowing) stdin.pause();
       }
-      restore();
+      try {
+        out.write(LEAVE);
+      } catch (late) {
+        error ??= { error: late };
+      }
       if (error) fail(error.error);
       else done(played);
     };
@@ -400,8 +408,10 @@ export async function play(
       stdin.resume();
     }
 
-    out.write(ENTER);
-    safely(draw);
+    safely(() => {
+      out.write(ENTER);
+      draw();
+    });
     if (over) return;
     if (rate > 0) {
       let last = performance.now();
